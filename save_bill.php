@@ -21,8 +21,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $userName = $_SESSION['UserName'];
     $bill_type = $_POST['bill_type'];
     $bill_details = $_POST['bill_details'];
-    $from_date = $_POST['from_date'];
-    $to_date = $_POST['to_date'];
     $amount = $_POST['amount'];
 
     $stmt = $conn->prepare("INSERT INTO Bills (userName, bill_type, bill_details, from_date, to_date, amount) VALUES (?, ?, ?, ?, ?, ?)");

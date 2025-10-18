@@ -12,12 +12,10 @@ if($conn->connect_error) die("Connection failed: ".$conn->connect_error);
 $conn->set_charset("utf8mb4");
 
 // Get form data
-$userName    = $_SESSION['UserName'];
-$bill_type   = $_POST['bill_type'];
-$bill_details= $_POST['bill_details'];
-$from_date   = $_POST['from_date'];
-$to_date     = $_POST['to_date'];
-$amount      = floatval($_POST['amount']);
+$userName     = $_SESSION['UserName'];
+$bill_type    = $_POST['bill_type'];
+$bill_details = $_POST['bill_details'];
+$amount       = floatval($_POST['amount']);
 
 // Generate sequential Bill ID
 $result = $conn->query("SELECT bill_id FROM Bills ORDER BY CAST(bill_id AS UNSIGNED) DESC LIMIT 1");
@@ -28,12 +26,12 @@ if($row = $result->fetch_assoc()){
     $bill_id = '0001';
 }
 
-// Insert into Bills table
+// Insert into Bills table (without from_date and to_date)
 $stmt = $conn->prepare("
-    INSERT INTO Bills (bill_id, userName, bill_type, bill_details, from_date, to_date, amount) 
-    VALUES (?,?,?,?,?,?,?)
+    INSERT INTO Bills (bill_id, userName, bill_type, bill_details, amount) 
+    VALUES (?,?,?,?,?)
 ");
-$stmt->bind_param("ssssssd",$bill_id,$userName,$bill_type,$bill_details,$from_date,$to_date,$amount);
+$stmt->bind_param("ssssd", $bill_id, $userName, $bill_type, $bill_details, $amount);
 $stmt->execute();
 $stmt->close();
 $conn->close();

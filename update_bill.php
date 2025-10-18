@@ -82,11 +82,7 @@ button:hover {background:#218838;}
     <label>Bill Details</label>
     <textarea name="bill_details" required><?php echo htmlspecialchars($bill['bill_details']); ?></textarea>
 
-    <label>From Date</label>
-    <input type="date" name="from_date" value="<?php echo $bill['from_date']; ?>" required>
-
-    <label>To Date</label>
-    <input type="date" name="to_date" value="<?php echo $bill['to_date']; ?>" required>
+    
 
     <label>Amount</label>
     <input type="number" step="0.01" name="amount" value="<?php echo $bill['amount']; ?>" required>

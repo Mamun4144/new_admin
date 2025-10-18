@@ -32,12 +32,25 @@ if ($conn->connect_error) {
 
       $sql = "INSERT INTO Login  (FullName, UserName, Password, BranchName, Mobile, Designation) VALUES ('$fullname', '$username', '$pass', '$branch', '$mobil', '$designation' )";
 
-      if ($conn->query($sql) === TRUE){  echo"Registration 
-        
-        Successful";}  else { echo "Error". $conn->error; }
+     
+if ($conn->query($sql) === TRUE) {
+    // Registration successful -> redirect to login page
+    header("Location: login.html");
+    exit;
+} else {
+    if(strpos($conn->error, "Duplicate entry") !== false){
+        echo "UserName already exists. <a href='index.html'>Try Again</a>";
+    } else {
+        echo "Error: " . $conn->error;
+    }
+}
 
 // 6. Close connection
 
 $conn->close();
 ?>
+
+
+
+
 

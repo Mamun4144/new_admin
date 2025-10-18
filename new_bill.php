@@ -18,6 +18,10 @@ button:hover {background:#0056b3;}
 </style>
 </head>
 <body>
+<!-- Home Button -->
+<div style="text-align:right; margin-bottom:10px;">
+    <a href="dashboard.php" class="home-btn">Home</a>
+</div>
 
 <h2>Entry New Bill</h2>
 
@@ -31,12 +35,6 @@ button:hover {background:#0056b3;}
 
     <label>Bill Details</label>
     <textarea name="bill_details" required></textarea>
-
-    <label>From Date</label>
-    <input type="date" name="from_date" required>
-
-    <label>To Date</label>
-    <input type="date" name="to_date" required>
 
     <label>Amount</label>
     <input type="number" name="amount" step="0.01" required>
